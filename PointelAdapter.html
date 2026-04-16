@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Genesys Demo</title>
+</head>
+<body>
+
+<h3>Genesys Demo Page</h3>
+
+<button onclick="sendEvent()">Simulate Call Start</button>
+
+<script>
+function sendEvent() {
+    window.parent.postMessage({
+        type: 'GENESYS_EVENT',
+        action: 'CALL_STARTED',
+        data: {
+            phone: '9876543210'
+        }
+    }, '*');
+}
+
+window.addEventListener("message", function(event) {
+
+    console.log("Message from ServiceNow:", event.data);
+
+    if (event.data.type === 'SN_EVENT') {
+
+        if (event.data.action === 'CREATE_INCIDENT') {
+            const incident = event.data.data.number;
+
+            alert("Incident created: " + incident);
+
+            // Do your logic here
+        }
+
+    }
+
+});
+</script>
+
+</body>
+</html>
